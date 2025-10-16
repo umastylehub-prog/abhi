@@ -1,0 +1,243 @@
+:root{
+  --primary:#104d7c;
+  --accent1: #0cc0df;
+  --accent2: #ffde59;
+  --accent3: #fff7ad;
+  --accent4: #ffa9f9;
+  --accent5: #ff66c4;
+  --muted:#f3f5f7;
+  --card:#ffffff;
+  --radius:0px;
+  --shadow: 0 6px 18px rgba(11,59,96,0.12);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+
+*{box-sizing:border-box}
+body{background:linear-gradient(180deg,#f7f9fb 0%, #ffffff 100%);color:#123;min-height:100vh}
+.container{max-width:320px;margin:18px auto 80px;overflow:hidden;background:var(--panel);box-shadow:0 8px 30px var(--shadow);}
+
+.splash{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;width:100vw;background:linear-gradient(180deg,#f7f9fb 0%, #ffffff 100%);color:#104d7c;}
+.splash .logo{width:200px;height: 200px;object-fit:contain;margin-bottom:50px;border-radius:50px}
+
+.app{display:none;flex-direction:column;min-height:100vh;overflow:hidden;}
+
+/* header */
+.header{padding:30px 16px;border-bottom:5px solid #f0f0f0;min-width:100%;display:flex;padding:5px; background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);background:linear-gradient(90deg,var(--accent1),var(--accent2));}
+.header1{padding:30px 16px;border-bottom:5px solid #f0f0f0;min-width:100%;display:flex;padding:5px; background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);background:linear-gradient(90deg,var(--accent5),var(--accent2));}
+.header1-im{min-width:100%;display:flex;align-items:center;justify-content:center;flex:1;background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);margin-top:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:1px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-img{padding: 2px;background:linear-gradient(90deg,var(--accent3),var(--accent4));width:100px;height:100px;border-radius:12px;object-fit:cover;box-shadow:0 6px 18px rgba(255,106,0,0.12)}
+.brand .title{font-weight:800;font-size:18px;color:#104d7c}
+
+/* search */
+.search{ padding:12px 16px;}
+.box{display:flex;align-items:center;background:#f6f6f7;border: 2px solid#f19a18;padding:5px 16px;border-radius:100px;gap:8px}
+.box input{border:0;outline:none;background:transparent;font-size:14px;width:100%}
+.icon{font-size: 75px; background:linear-gradient(90deg,var(--accent5),var(--accent2));}
+
+/* hero */
+.banner-carousel{position:relative;margin-bottom:18px;border-radius:12px;overflow:hidden}
+.banners{display:flex;transition:transform 400ms ease;will-change:transform}
+.banner{min-width:100%;display:flex;align-items:center;justify-content:center;flex:1;background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);margin-top:12px}
+.banner img{height:250px;width: 550px;border-radius:8px;display:block;object-fit:cover}
+.banner-controls{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:8px}
+
+/* services */
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.card{display:flex;align-items:center;gap:10px}
+.card img{padding: 2px;background:linear-gradient(90deg,var(--accent3),var(--accent4));width:150px;height:150px;border-radius:12px;object-fit:cover;box-shadow:0 6px 18px rgba(255,106,0,0.12)}
+/* footer nav */
+.footer-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0px;width:420px;max-width:90%;display:block}
+.bar{display:flex;justify-content:space-around;background:rgba(255,255,255,0.98);padding:10px;border-radius:18px;box-shadow:0 10px 30px rgba(16,16,16,0.08)}
+.small{ background:transparent;border:0; font-size:50px;}
+.small img{height: 50px;width: 60px; text-align: center}
+
+/* responsive tweaks */
+@media (max-width:420px){
+  .container{margin:10px auto}
+  .thumb{height:110px}
+}
+
+
+/* Voice Modal */
+#voiceModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#voiceModal.active {
+  display: flex;
+}
+
+.voice-box {
+  background: #1c1c1c;
+  border-radius: 15px;
+  padding: 30px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* Title & Subtext */
+.voice-box h2 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.voice-box p {
+  color: #ccc;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Mic Button */
+.mic-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  background: #2c2c2c;
+  color: #00bcd4;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.6);
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* Pulse waves around Mic */
+.mic-btn::before, 
+.mic-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(0, 188, 212, 0.4);
+  z-index: -1;
+  animation: pulse 2s infinite;
+}
+
+.mic-btn::after {
+  animation-delay: 1s;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Waveform lines (Mic ke neeche) */
+.voice-wave {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  height: 30px;
+  margin-top: 15px;
+}
+
+.voice-wave span {
+  display: block;
+  width: 4px;
+  background: #00bcd4;
+  border-radius: 2px;
+  animation: waveAnim 1.2s infinite ease-in-out;
+}
+
+.voice-wave span:nth-child(1) { animation-delay: 0s; }
+.voice-wave span:nth-child(2) { animation-delay: 0.2s; }
+.voice-wave span:nth-child(3) { animation-delay: 0.4s; }
+.voice-wave span:nth-child(4) { animation-delay: 0.6s; }
+.voice-wave span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes waveAnim {
+  0%, 100% { height: 5px; }
+  50% { height: 30px; }
+}
+
+
+/* Waveform animation */
+.voice-wave {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+}
+.voice-wave span {
+  display: block;
+  width: 5px;
+  height: 20px;
+  margin: 0 3px;
+  background: #00bcd4;
+  border-radius: 3px;
+  animation: wave 1s infinite;
+}
+.voice-wave span:nth-child(2) { animation-delay: 0.2s; }
+.voice-wave span:nth-child(3) { animation-delay: 0.4s; }
+.voice-wave span:nth-child(4) { animation-delay: 0.6s; }
+.voice-wave span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes wave {
+  0%, 100% { height: 20px; }
+  50% { height: 50px; }
+}
+
+/* Try Again Button */
+#tryAgainBtn {
+  display: block;
+  margin: 20px auto 0;   /* center me laye */
+  background: #e53935;   /* red color */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(229,57,53,0.4);
+  transition: background 0.3s ease;
+}
+#tryAgainBtn:hover {
+  background: #c62828;   /* dark red hover */
+}
+/* Default Blue waveform */
+.voice-wave span {
+  background: #00bcd4;   /* Blue */
+}
+
+/* Error state (Red waveform) */
+.voice-wave.error span {
+  background: #e53935;   /* Red */
+}
+
+/* Mic button default (Blue shadow) */
+.mic-btn {
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.6);
+  transition: all 0.3s ease;
+}
+
+/* Error state (Red glow) */
+.mic-btn.error {
+  box-shadow: 0 0 20px rgba(229, 57, 53, 0.8);
+  color: #e53935;
+}
